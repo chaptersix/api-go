@@ -134,8 +134,7 @@ type ActivityOptions struct {
 	// retries will be attempted. Either this or `start_to_close_timeout` must be specified.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToCloseTimeout *durationpb.Duration `protobuf:"bytes,2,opt,name=schedule_to_close_timeout,json=scheduleToCloseTimeout,proto3" json:"schedule_to_close_timeout,omitempty"`
 	// Limits time an activity task can stay in a task queue before a worker picks it up. This
 	// timeout is always non retryable, as all a retry would achieve is to put it back into the same
@@ -143,16 +142,14 @@ type ActivityOptions struct {
 	// specified.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,3,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
 	// Maximum time an activity is allowed to execute after being picked up by a worker. This
 	// timeout is always retryable. Either this or `schedule_to_close_timeout` must be
 	// specified.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,4,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
 	// Maximum permitted time between successful worker heartbeats.
 	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,5,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
@@ -272,23 +269,20 @@ type ActivityExecutionInfo struct {
 	// retries will be attempted.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToCloseTimeout *durationpb.Duration `protobuf:"bytes,7,opt,name=schedule_to_close_timeout,json=scheduleToCloseTimeout,proto3" json:"schedule_to_close_timeout,omitempty"`
 	// Limits time an activity task can stay in a task queue before a worker picks it up. This
 	// timeout is always non retryable, as all a retry would achieve is to put it back into the same
 	// queue. Defaults to `schedule_to_close_timeout`.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,8,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
 	// Maximum time a single activity attempt is allowed to execute after being picked up by a worker. This
 	// timeout is always retryable.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,9,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
 	// Maximum permitted time between successful worker heartbeats.
 	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,10,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
@@ -366,14 +360,12 @@ type ActivityExecutionInfo struct {
 	// Authenticated principal by which this activity execution was started.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "by" identifies the authenticated actor. --)
+	//     aip.dev/not-precedent: "by" identifies the authenticated actor. --)
 	StartedByPrincipal *v11.ResolvedPrincipal `protobuf:"bytes,41,opt,name=started_by_principal,json=startedByPrincipal,proto3" json:"started_by_principal,omitempty"`
 	// Authenticated principal by which this activity execution was closed.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "by" identifies the authenticated actor. --)
+	//     aip.dev/not-precedent: "by" identifies the authenticated actor. --)
 	ClosedByPrincipal *v11.ResolvedPrincipal `protobuf:"bytes,42,opt,name=closed_by_principal,json=closedByPrincipal,proto3" json:"closed_by_principal,omitempty"`
 	// Authenticated principal of the worker that most recently interacted with this activity execution.
 	LastWorkerPrincipal *v11.ResolvedPrincipal `protobuf:"bytes,43,opt,name=last_worker_principal,json=lastWorkerPrincipal,proto3" json:"last_worker_principal,omitempty"`
@@ -917,6 +909,175 @@ func (x *CallbackInfo) GetInfo() *v17.CallbackInfo {
 	return nil
 }
 
+// Options for starting a standalone activity from a Schedule.
+// The scheduler supplies namespace, request identity, completion callbacks, start timing,
+// and ID reuse/conflict policies. Previous invocation results/failures are not inputs.
+type NewActivityExecutionInfo struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier for this activity. Required. This identifier should be meaningful in the user's
+	// own system. For schedules, the scheduler generates a different Activity ID for each
+	// invocation from this value. Retries of one execution retain its Activity ID.
+	ActivityId string `protobuf:"bytes,1,opt,name=activity_id,json=activityId,proto3" json:"activity_id,omitempty"`
+	// The type of the activity, a string that corresponds to a registered activity on a worker.
+	ActivityType *v11.ActivityType `protobuf:"bytes,2,opt,name=activity_type,json=activityType,proto3" json:"activity_type,omitempty"`
+	// Task queue to schedule this activity on.
+	TaskQueue *v13.TaskQueue `protobuf:"bytes,3,opt,name=task_queue,json=taskQueue,proto3" json:"task_queue,omitempty"`
+	// Indicates how long the caller is willing to wait for an activity completion. Limits how long
+	// retries will be attempted. Either this or `start_to_close_timeout` must be specified.
+	// (-- api-linter: core::0140::prepositions=disabled
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
+	ScheduleToCloseTimeout *durationpb.Duration `protobuf:"bytes,4,opt,name=schedule_to_close_timeout,json=scheduleToCloseTimeout,proto3" json:"schedule_to_close_timeout,omitempty"`
+	// Limits time an activity task can stay in a task queue before a worker picks it up. This
+	// timeout is always non retryable, as all a retry would achieve is to put it back into the same
+	// queue. Defaults to `schedule_to_close_timeout` if not specified.
+	// (-- api-linter: core::0140::prepositions=disabled
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
+	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,5,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
+	// Maximum time an activity is allowed to execute after being picked up by a worker. This
+	// timeout is always retryable. Either this or `schedule_to_close_timeout` must be
+	// specified.
+	// (-- api-linter: core::0140::prepositions=disabled
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
+	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,6,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
+	// Maximum permitted time between successful worker heartbeats.
+	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,7,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
+	// The retry policy for the activity. Will never exceed `schedule_to_close_timeout`.
+	RetryPolicy *v11.RetryPolicy `protobuf:"bytes,8,opt,name=retry_policy,json=retryPolicy,proto3" json:"retry_policy,omitempty"`
+	// Serialized arguments to the activity. These are passed as arguments to the activity function.
+	Input *v11.Payloads `protobuf:"bytes,9,opt,name=input,proto3" json:"input,omitempty"`
+	// Search attributes for indexing.
+	SearchAttributes *v11.SearchAttributes `protobuf:"bytes,10,opt,name=search_attributes,json=searchAttributes,proto3" json:"search_attributes,omitempty"`
+	// Header for context propagation and tracing purposes.
+	Header *v11.Header `protobuf:"bytes,11,opt,name=header,proto3" json:"header,omitempty"`
+	// Metadata for use by user interfaces to display the fixed as-of-start summary and details of the activity.
+	UserMetadata *v15.UserMetadata `protobuf:"bytes,12,opt,name=user_metadata,json=userMetadata,proto3" json:"user_metadata,omitempty"`
+	// Priority metadata.
+	Priority      *v11.Priority `protobuf:"bytes,13,opt,name=priority,proto3" json:"priority,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewActivityExecutionInfo) Reset() {
+	*x = NewActivityExecutionInfo{}
+	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewActivityExecutionInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewActivityExecutionInfo) ProtoMessage() {}
+
+func (x *NewActivityExecutionInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewActivityExecutionInfo.ProtoReflect.Descriptor instead.
+func (*NewActivityExecutionInfo) Descriptor() ([]byte, []int) {
+	return file_temporal_api_activity_v1_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *NewActivityExecutionInfo) GetActivityId() string {
+	if x != nil {
+		return x.ActivityId
+	}
+	return ""
+}
+
+func (x *NewActivityExecutionInfo) GetActivityType() *v11.ActivityType {
+	if x != nil {
+		return x.ActivityType
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetTaskQueue() *v13.TaskQueue {
+	if x != nil {
+		return x.TaskQueue
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetScheduleToCloseTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.ScheduleToCloseTimeout
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetScheduleToStartTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.ScheduleToStartTimeout
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetStartToCloseTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.StartToCloseTimeout
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetHeartbeatTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.HeartbeatTimeout
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetRetryPolicy() *v11.RetryPolicy {
+	if x != nil {
+		return x.RetryPolicy
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetInput() *v11.Payloads {
+	if x != nil {
+		return x.Input
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetSearchAttributes() *v11.SearchAttributes {
+	if x != nil {
+		return x.SearchAttributes
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetHeader() *v11.Header {
+	if x != nil {
+		return x.Header
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetUserMetadata() *v15.UserMetadata {
+	if x != nil {
+		return x.UserMetadata
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetPriority() *v11.Priority {
+	if x != nil {
+		return x.Priority
+	}
+	return nil
+}
+
 // Trigger for when the activity is closed.
 type CallbackInfo_ActivityClosed struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -926,7 +1087,7 @@ type CallbackInfo_ActivityClosed struct {
 
 func (x *CallbackInfo_ActivityClosed) Reset() {
 	*x = CallbackInfo_ActivityClosed{}
-	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[5]
+	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -938,7 +1099,7 @@ func (x *CallbackInfo_ActivityClosed) String() string {
 func (*CallbackInfo_ActivityClosed) ProtoMessage() {}
 
 func (x *CallbackInfo_ActivityClosed) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[5]
+	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -966,7 +1127,7 @@ type CallbackInfo_Trigger struct {
 
 func (x *CallbackInfo_Trigger) Reset() {
 	*x = CallbackInfo_Trigger{}
-	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[6]
+	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -978,7 +1139,7 @@ func (x *CallbackInfo_Trigger) String() string {
 func (*CallbackInfo_Trigger) ProtoMessage() {}
 
 func (x *CallbackInfo_Trigger) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[6]
+	mi := &file_temporal_api_activity_v1_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1115,7 +1276,24 @@ const file_temporal_api_activity_v1_message_proto_rawDesc = "" +
 	"\x0eActivityClosed\x1av\n" +
 	"\aTrigger\x12`\n" +
 	"\x0factivity_closed\x18\x01 \x01(\v25.temporal.api.activity.v1.CallbackInfo.ActivityClosedH\x00R\x0eactivityClosedB\t\n" +
-	"\avariantB\x93\x01\n" +
+	"\avariant\"\xa4\a\n" +
+	"\x18NewActivityExecutionInfo\x12\x1f\n" +
+	"\vactivity_id\x18\x01 \x01(\tR\n" +
+	"activityId\x12I\n" +
+	"\ractivity_type\x18\x02 \x01(\v2$.temporal.api.common.v1.ActivityTypeR\factivityType\x12C\n" +
+	"\n" +
+	"task_queue\x18\x03 \x01(\v2$.temporal.api.taskqueue.v1.TaskQueueR\ttaskQueue\x12T\n" +
+	"\x19schedule_to_close_timeout\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\x16scheduleToCloseTimeout\x12T\n" +
+	"\x19schedule_to_start_timeout\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\x16scheduleToStartTimeout\x12N\n" +
+	"\x16start_to_close_timeout\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\x13startToCloseTimeout\x12F\n" +
+	"\x11heartbeat_timeout\x18\a \x01(\v2\x19.google.protobuf.DurationR\x10heartbeatTimeout\x12F\n" +
+	"\fretry_policy\x18\b \x01(\v2#.temporal.api.common.v1.RetryPolicyR\vretryPolicy\x126\n" +
+	"\x05input\x18\t \x01(\v2 .temporal.api.common.v1.PayloadsR\x05input\x12U\n" +
+	"\x11search_attributes\x18\n" +
+	" \x01(\v2(.temporal.api.common.v1.SearchAttributesR\x10searchAttributes\x126\n" +
+	"\x06header\x18\v \x01(\v2\x1e.temporal.api.common.v1.HeaderR\x06header\x12F\n" +
+	"\ruser_metadata\x18\f \x01(\v2!.temporal.api.sdk.v1.UserMetadataR\fuserMetadata\x12<\n" +
+	"\bpriority\x18\r \x01(\v2 .temporal.api.common.v1.PriorityR\bpriorityB\x93\x01\n" +
 	"\x1bio.temporal.api.activity.v1B\fMessageProtoP\x01Z'go.temporal.io/api/activity/v1;activity\xaa\x02\x1aTemporalio.Api.Activity.V1\xea\x02\x1dTemporalio::Api::Activity::V1b\x06proto3"
 
 var (
@@ -1130,93 +1308,106 @@ func file_temporal_api_activity_v1_message_proto_rawDescGZIP() []byte {
 	return file_temporal_api_activity_v1_message_proto_rawDescData
 }
 
-var file_temporal_api_activity_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_temporal_api_activity_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_temporal_api_activity_v1_message_proto_goTypes = []any{
 	(*ActivityExecutionOutcome)(nil),           // 0: temporal.api.activity.v1.ActivityExecutionOutcome
 	(*ActivityOptions)(nil),                    // 1: temporal.api.activity.v1.ActivityOptions
 	(*ActivityExecutionInfo)(nil),              // 2: temporal.api.activity.v1.ActivityExecutionInfo
 	(*ActivityExecutionListInfo)(nil),          // 3: temporal.api.activity.v1.ActivityExecutionListInfo
 	(*CallbackInfo)(nil),                       // 4: temporal.api.activity.v1.CallbackInfo
-	(*CallbackInfo_ActivityClosed)(nil),        // 5: temporal.api.activity.v1.CallbackInfo.ActivityClosed
-	(*CallbackInfo_Trigger)(nil),               // 6: temporal.api.activity.v1.CallbackInfo.Trigger
-	(*v11.Payloads)(nil),                       // 7: temporal.api.common.v1.Payloads
-	(*v12.Failure)(nil),                        // 8: temporal.api.failure.v1.Failure
-	(v1.RetryState)(0),                         // 9: temporal.api.enums.v1.RetryState
-	(*v13.TaskQueue)(nil),                      // 10: temporal.api.taskqueue.v1.TaskQueue
-	(*durationpb.Duration)(nil),                // 11: google.protobuf.Duration
-	(*v11.RetryPolicy)(nil),                    // 12: temporal.api.common.v1.RetryPolicy
-	(*v11.Priority)(nil),                       // 13: temporal.api.common.v1.Priority
-	(*v11.ActivityType)(nil),                   // 14: temporal.api.common.v1.ActivityType
-	(v1.ActivityExecutionStatus)(0),            // 15: temporal.api.enums.v1.ActivityExecutionStatus
-	(v1.PendingActivityState)(0),               // 16: temporal.api.enums.v1.PendingActivityState
-	(*timestamppb.Timestamp)(nil),              // 17: google.protobuf.Timestamp
-	(*v14.WorkerDeploymentVersion)(nil),        // 18: temporal.api.deployment.v1.WorkerDeploymentVersion
-	(*v11.SearchAttributes)(nil),               // 19: temporal.api.common.v1.SearchAttributes
-	(*v11.Header)(nil),                         // 20: temporal.api.common.v1.Header
-	(*v15.UserMetadata)(nil),                   // 21: temporal.api.sdk.v1.UserMetadata
-	(*v11.Link)(nil),                           // 22: temporal.api.common.v1.Link
-	(*v16.PropagatedSerializationContext)(nil), // 23: temporal.api.nexus.v1.PropagatedSerializationContext
-	(*v11.ResolvedPrincipal)(nil),              // 24: temporal.api.common.v1.ResolvedPrincipal
-	(*v17.CallbackInfo)(nil),                   // 25: temporal.api.callback.v1.CallbackInfo
+	(*NewActivityExecutionInfo)(nil),           // 5: temporal.api.activity.v1.NewActivityExecutionInfo
+	(*CallbackInfo_ActivityClosed)(nil),        // 6: temporal.api.activity.v1.CallbackInfo.ActivityClosed
+	(*CallbackInfo_Trigger)(nil),               // 7: temporal.api.activity.v1.CallbackInfo.Trigger
+	(*v11.Payloads)(nil),                       // 8: temporal.api.common.v1.Payloads
+	(*v12.Failure)(nil),                        // 9: temporal.api.failure.v1.Failure
+	(v1.RetryState)(0),                         // 10: temporal.api.enums.v1.RetryState
+	(*v13.TaskQueue)(nil),                      // 11: temporal.api.taskqueue.v1.TaskQueue
+	(*durationpb.Duration)(nil),                // 12: google.protobuf.Duration
+	(*v11.RetryPolicy)(nil),                    // 13: temporal.api.common.v1.RetryPolicy
+	(*v11.Priority)(nil),                       // 14: temporal.api.common.v1.Priority
+	(*v11.ActivityType)(nil),                   // 15: temporal.api.common.v1.ActivityType
+	(v1.ActivityExecutionStatus)(0),            // 16: temporal.api.enums.v1.ActivityExecutionStatus
+	(v1.PendingActivityState)(0),               // 17: temporal.api.enums.v1.PendingActivityState
+	(*timestamppb.Timestamp)(nil),              // 18: google.protobuf.Timestamp
+	(*v14.WorkerDeploymentVersion)(nil),        // 19: temporal.api.deployment.v1.WorkerDeploymentVersion
+	(*v11.SearchAttributes)(nil),               // 20: temporal.api.common.v1.SearchAttributes
+	(*v11.Header)(nil),                         // 21: temporal.api.common.v1.Header
+	(*v15.UserMetadata)(nil),                   // 22: temporal.api.sdk.v1.UserMetadata
+	(*v11.Link)(nil),                           // 23: temporal.api.common.v1.Link
+	(*v16.PropagatedSerializationContext)(nil), // 24: temporal.api.nexus.v1.PropagatedSerializationContext
+	(*v11.ResolvedPrincipal)(nil),              // 25: temporal.api.common.v1.ResolvedPrincipal
+	(*v17.CallbackInfo)(nil),                   // 26: temporal.api.callback.v1.CallbackInfo
 }
 var file_temporal_api_activity_v1_message_proto_depIdxs = []int32{
-	7,  // 0: temporal.api.activity.v1.ActivityExecutionOutcome.result:type_name -> temporal.api.common.v1.Payloads
-	8,  // 1: temporal.api.activity.v1.ActivityExecutionOutcome.failure:type_name -> temporal.api.failure.v1.Failure
-	9,  // 2: temporal.api.activity.v1.ActivityExecutionOutcome.retry_state:type_name -> temporal.api.enums.v1.RetryState
-	10, // 3: temporal.api.activity.v1.ActivityOptions.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
-	11, // 4: temporal.api.activity.v1.ActivityOptions.schedule_to_close_timeout:type_name -> google.protobuf.Duration
-	11, // 5: temporal.api.activity.v1.ActivityOptions.schedule_to_start_timeout:type_name -> google.protobuf.Duration
-	11, // 6: temporal.api.activity.v1.ActivityOptions.start_to_close_timeout:type_name -> google.protobuf.Duration
-	11, // 7: temporal.api.activity.v1.ActivityOptions.heartbeat_timeout:type_name -> google.protobuf.Duration
-	12, // 8: temporal.api.activity.v1.ActivityOptions.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
-	13, // 9: temporal.api.activity.v1.ActivityOptions.priority:type_name -> temporal.api.common.v1.Priority
-	11, // 10: temporal.api.activity.v1.ActivityOptions.start_delay:type_name -> google.protobuf.Duration
-	14, // 11: temporal.api.activity.v1.ActivityExecutionInfo.activity_type:type_name -> temporal.api.common.v1.ActivityType
-	15, // 12: temporal.api.activity.v1.ActivityExecutionInfo.status:type_name -> temporal.api.enums.v1.ActivityExecutionStatus
-	16, // 13: temporal.api.activity.v1.ActivityExecutionInfo.run_state:type_name -> temporal.api.enums.v1.PendingActivityState
-	11, // 14: temporal.api.activity.v1.ActivityExecutionInfo.schedule_to_close_timeout:type_name -> google.protobuf.Duration
-	11, // 15: temporal.api.activity.v1.ActivityExecutionInfo.schedule_to_start_timeout:type_name -> google.protobuf.Duration
-	11, // 16: temporal.api.activity.v1.ActivityExecutionInfo.start_to_close_timeout:type_name -> google.protobuf.Duration
-	11, // 17: temporal.api.activity.v1.ActivityExecutionInfo.heartbeat_timeout:type_name -> google.protobuf.Duration
-	12, // 18: temporal.api.activity.v1.ActivityExecutionInfo.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
-	7,  // 19: temporal.api.activity.v1.ActivityExecutionInfo.heartbeat_details:type_name -> temporal.api.common.v1.Payloads
-	17, // 20: temporal.api.activity.v1.ActivityExecutionInfo.last_heartbeat_time:type_name -> google.protobuf.Timestamp
-	17, // 21: temporal.api.activity.v1.ActivityExecutionInfo.last_started_time:type_name -> google.protobuf.Timestamp
-	11, // 22: temporal.api.activity.v1.ActivityExecutionInfo.execution_duration:type_name -> google.protobuf.Duration
-	17, // 23: temporal.api.activity.v1.ActivityExecutionInfo.schedule_time:type_name -> google.protobuf.Timestamp
-	17, // 24: temporal.api.activity.v1.ActivityExecutionInfo.expiration_time:type_name -> google.protobuf.Timestamp
-	17, // 25: temporal.api.activity.v1.ActivityExecutionInfo.close_time:type_name -> google.protobuf.Timestamp
-	8,  // 26: temporal.api.activity.v1.ActivityExecutionInfo.last_failure:type_name -> temporal.api.failure.v1.Failure
-	11, // 27: temporal.api.activity.v1.ActivityExecutionInfo.current_retry_interval:type_name -> google.protobuf.Duration
-	17, // 28: temporal.api.activity.v1.ActivityExecutionInfo.last_attempt_complete_time:type_name -> google.protobuf.Timestamp
-	17, // 29: temporal.api.activity.v1.ActivityExecutionInfo.next_attempt_schedule_time:type_name -> google.protobuf.Timestamp
-	18, // 30: temporal.api.activity.v1.ActivityExecutionInfo.last_deployment_version:type_name -> temporal.api.deployment.v1.WorkerDeploymentVersion
-	13, // 31: temporal.api.activity.v1.ActivityExecutionInfo.priority:type_name -> temporal.api.common.v1.Priority
-	19, // 32: temporal.api.activity.v1.ActivityExecutionInfo.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
-	20, // 33: temporal.api.activity.v1.ActivityExecutionInfo.header:type_name -> temporal.api.common.v1.Header
-	21, // 34: temporal.api.activity.v1.ActivityExecutionInfo.user_metadata:type_name -> temporal.api.sdk.v1.UserMetadata
-	22, // 35: temporal.api.activity.v1.ActivityExecutionInfo.links:type_name -> temporal.api.common.v1.Link
-	11, // 36: temporal.api.activity.v1.ActivityExecutionInfo.start_delay:type_name -> google.protobuf.Duration
-	17, // 37: temporal.api.activity.v1.ActivityExecutionInfo.execution_time:type_name -> google.protobuf.Timestamp
-	23, // 38: temporal.api.activity.v1.ActivityExecutionInfo.propagated_nexus_serialization_context:type_name -> temporal.api.nexus.v1.PropagatedSerializationContext
-	24, // 39: temporal.api.activity.v1.ActivityExecutionInfo.started_by_principal:type_name -> temporal.api.common.v1.ResolvedPrincipal
-	24, // 40: temporal.api.activity.v1.ActivityExecutionInfo.closed_by_principal:type_name -> temporal.api.common.v1.ResolvedPrincipal
-	24, // 41: temporal.api.activity.v1.ActivityExecutionInfo.last_worker_principal:type_name -> temporal.api.common.v1.ResolvedPrincipal
-	14, // 42: temporal.api.activity.v1.ActivityExecutionListInfo.activity_type:type_name -> temporal.api.common.v1.ActivityType
-	17, // 43: temporal.api.activity.v1.ActivityExecutionListInfo.schedule_time:type_name -> google.protobuf.Timestamp
-	17, // 44: temporal.api.activity.v1.ActivityExecutionListInfo.close_time:type_name -> google.protobuf.Timestamp
-	15, // 45: temporal.api.activity.v1.ActivityExecutionListInfo.status:type_name -> temporal.api.enums.v1.ActivityExecutionStatus
-	19, // 46: temporal.api.activity.v1.ActivityExecutionListInfo.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
-	11, // 47: temporal.api.activity.v1.ActivityExecutionListInfo.execution_duration:type_name -> google.protobuf.Duration
-	17, // 48: temporal.api.activity.v1.ActivityExecutionListInfo.execution_time:type_name -> google.protobuf.Timestamp
-	6,  // 49: temporal.api.activity.v1.CallbackInfo.trigger:type_name -> temporal.api.activity.v1.CallbackInfo.Trigger
-	25, // 50: temporal.api.activity.v1.CallbackInfo.info:type_name -> temporal.api.callback.v1.CallbackInfo
-	5,  // 51: temporal.api.activity.v1.CallbackInfo.Trigger.activity_closed:type_name -> temporal.api.activity.v1.CallbackInfo.ActivityClosed
-	52, // [52:52] is the sub-list for method output_type
-	52, // [52:52] is the sub-list for method input_type
-	52, // [52:52] is the sub-list for extension type_name
-	52, // [52:52] is the sub-list for extension extendee
-	0,  // [0:52] is the sub-list for field type_name
+	8,  // 0: temporal.api.activity.v1.ActivityExecutionOutcome.result:type_name -> temporal.api.common.v1.Payloads
+	9,  // 1: temporal.api.activity.v1.ActivityExecutionOutcome.failure:type_name -> temporal.api.failure.v1.Failure
+	10, // 2: temporal.api.activity.v1.ActivityExecutionOutcome.retry_state:type_name -> temporal.api.enums.v1.RetryState
+	11, // 3: temporal.api.activity.v1.ActivityOptions.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
+	12, // 4: temporal.api.activity.v1.ActivityOptions.schedule_to_close_timeout:type_name -> google.protobuf.Duration
+	12, // 5: temporal.api.activity.v1.ActivityOptions.schedule_to_start_timeout:type_name -> google.protobuf.Duration
+	12, // 6: temporal.api.activity.v1.ActivityOptions.start_to_close_timeout:type_name -> google.protobuf.Duration
+	12, // 7: temporal.api.activity.v1.ActivityOptions.heartbeat_timeout:type_name -> google.protobuf.Duration
+	13, // 8: temporal.api.activity.v1.ActivityOptions.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
+	14, // 9: temporal.api.activity.v1.ActivityOptions.priority:type_name -> temporal.api.common.v1.Priority
+	12, // 10: temporal.api.activity.v1.ActivityOptions.start_delay:type_name -> google.protobuf.Duration
+	15, // 11: temporal.api.activity.v1.ActivityExecutionInfo.activity_type:type_name -> temporal.api.common.v1.ActivityType
+	16, // 12: temporal.api.activity.v1.ActivityExecutionInfo.status:type_name -> temporal.api.enums.v1.ActivityExecutionStatus
+	17, // 13: temporal.api.activity.v1.ActivityExecutionInfo.run_state:type_name -> temporal.api.enums.v1.PendingActivityState
+	12, // 14: temporal.api.activity.v1.ActivityExecutionInfo.schedule_to_close_timeout:type_name -> google.protobuf.Duration
+	12, // 15: temporal.api.activity.v1.ActivityExecutionInfo.schedule_to_start_timeout:type_name -> google.protobuf.Duration
+	12, // 16: temporal.api.activity.v1.ActivityExecutionInfo.start_to_close_timeout:type_name -> google.protobuf.Duration
+	12, // 17: temporal.api.activity.v1.ActivityExecutionInfo.heartbeat_timeout:type_name -> google.protobuf.Duration
+	13, // 18: temporal.api.activity.v1.ActivityExecutionInfo.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
+	8,  // 19: temporal.api.activity.v1.ActivityExecutionInfo.heartbeat_details:type_name -> temporal.api.common.v1.Payloads
+	18, // 20: temporal.api.activity.v1.ActivityExecutionInfo.last_heartbeat_time:type_name -> google.protobuf.Timestamp
+	18, // 21: temporal.api.activity.v1.ActivityExecutionInfo.last_started_time:type_name -> google.protobuf.Timestamp
+	12, // 22: temporal.api.activity.v1.ActivityExecutionInfo.execution_duration:type_name -> google.protobuf.Duration
+	18, // 23: temporal.api.activity.v1.ActivityExecutionInfo.schedule_time:type_name -> google.protobuf.Timestamp
+	18, // 24: temporal.api.activity.v1.ActivityExecutionInfo.expiration_time:type_name -> google.protobuf.Timestamp
+	18, // 25: temporal.api.activity.v1.ActivityExecutionInfo.close_time:type_name -> google.protobuf.Timestamp
+	9,  // 26: temporal.api.activity.v1.ActivityExecutionInfo.last_failure:type_name -> temporal.api.failure.v1.Failure
+	12, // 27: temporal.api.activity.v1.ActivityExecutionInfo.current_retry_interval:type_name -> google.protobuf.Duration
+	18, // 28: temporal.api.activity.v1.ActivityExecutionInfo.last_attempt_complete_time:type_name -> google.protobuf.Timestamp
+	18, // 29: temporal.api.activity.v1.ActivityExecutionInfo.next_attempt_schedule_time:type_name -> google.protobuf.Timestamp
+	19, // 30: temporal.api.activity.v1.ActivityExecutionInfo.last_deployment_version:type_name -> temporal.api.deployment.v1.WorkerDeploymentVersion
+	14, // 31: temporal.api.activity.v1.ActivityExecutionInfo.priority:type_name -> temporal.api.common.v1.Priority
+	20, // 32: temporal.api.activity.v1.ActivityExecutionInfo.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
+	21, // 33: temporal.api.activity.v1.ActivityExecutionInfo.header:type_name -> temporal.api.common.v1.Header
+	22, // 34: temporal.api.activity.v1.ActivityExecutionInfo.user_metadata:type_name -> temporal.api.sdk.v1.UserMetadata
+	23, // 35: temporal.api.activity.v1.ActivityExecutionInfo.links:type_name -> temporal.api.common.v1.Link
+	12, // 36: temporal.api.activity.v1.ActivityExecutionInfo.start_delay:type_name -> google.protobuf.Duration
+	18, // 37: temporal.api.activity.v1.ActivityExecutionInfo.execution_time:type_name -> google.protobuf.Timestamp
+	24, // 38: temporal.api.activity.v1.ActivityExecutionInfo.propagated_nexus_serialization_context:type_name -> temporal.api.nexus.v1.PropagatedSerializationContext
+	25, // 39: temporal.api.activity.v1.ActivityExecutionInfo.started_by_principal:type_name -> temporal.api.common.v1.ResolvedPrincipal
+	25, // 40: temporal.api.activity.v1.ActivityExecutionInfo.closed_by_principal:type_name -> temporal.api.common.v1.ResolvedPrincipal
+	25, // 41: temporal.api.activity.v1.ActivityExecutionInfo.last_worker_principal:type_name -> temporal.api.common.v1.ResolvedPrincipal
+	15, // 42: temporal.api.activity.v1.ActivityExecutionListInfo.activity_type:type_name -> temporal.api.common.v1.ActivityType
+	18, // 43: temporal.api.activity.v1.ActivityExecutionListInfo.schedule_time:type_name -> google.protobuf.Timestamp
+	18, // 44: temporal.api.activity.v1.ActivityExecutionListInfo.close_time:type_name -> google.protobuf.Timestamp
+	16, // 45: temporal.api.activity.v1.ActivityExecutionListInfo.status:type_name -> temporal.api.enums.v1.ActivityExecutionStatus
+	20, // 46: temporal.api.activity.v1.ActivityExecutionListInfo.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
+	12, // 47: temporal.api.activity.v1.ActivityExecutionListInfo.execution_duration:type_name -> google.protobuf.Duration
+	18, // 48: temporal.api.activity.v1.ActivityExecutionListInfo.execution_time:type_name -> google.protobuf.Timestamp
+	7,  // 49: temporal.api.activity.v1.CallbackInfo.trigger:type_name -> temporal.api.activity.v1.CallbackInfo.Trigger
+	26, // 50: temporal.api.activity.v1.CallbackInfo.info:type_name -> temporal.api.callback.v1.CallbackInfo
+	15, // 51: temporal.api.activity.v1.NewActivityExecutionInfo.activity_type:type_name -> temporal.api.common.v1.ActivityType
+	11, // 52: temporal.api.activity.v1.NewActivityExecutionInfo.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
+	12, // 53: temporal.api.activity.v1.NewActivityExecutionInfo.schedule_to_close_timeout:type_name -> google.protobuf.Duration
+	12, // 54: temporal.api.activity.v1.NewActivityExecutionInfo.schedule_to_start_timeout:type_name -> google.protobuf.Duration
+	12, // 55: temporal.api.activity.v1.NewActivityExecutionInfo.start_to_close_timeout:type_name -> google.protobuf.Duration
+	12, // 56: temporal.api.activity.v1.NewActivityExecutionInfo.heartbeat_timeout:type_name -> google.protobuf.Duration
+	13, // 57: temporal.api.activity.v1.NewActivityExecutionInfo.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
+	8,  // 58: temporal.api.activity.v1.NewActivityExecutionInfo.input:type_name -> temporal.api.common.v1.Payloads
+	20, // 59: temporal.api.activity.v1.NewActivityExecutionInfo.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
+	21, // 60: temporal.api.activity.v1.NewActivityExecutionInfo.header:type_name -> temporal.api.common.v1.Header
+	22, // 61: temporal.api.activity.v1.NewActivityExecutionInfo.user_metadata:type_name -> temporal.api.sdk.v1.UserMetadata
+	14, // 62: temporal.api.activity.v1.NewActivityExecutionInfo.priority:type_name -> temporal.api.common.v1.Priority
+	6,  // 63: temporal.api.activity.v1.CallbackInfo.Trigger.activity_closed:type_name -> temporal.api.activity.v1.CallbackInfo.ActivityClosed
+	64, // [64:64] is the sub-list for method output_type
+	64, // [64:64] is the sub-list for method input_type
+	64, // [64:64] is the sub-list for extension type_name
+	64, // [64:64] is the sub-list for extension extendee
+	0,  // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_temporal_api_activity_v1_message_proto_init() }
@@ -1228,7 +1419,7 @@ func file_temporal_api_activity_v1_message_proto_init() {
 		(*ActivityExecutionOutcome_Result)(nil),
 		(*ActivityExecutionOutcome_Failure)(nil),
 	}
-	file_temporal_api_activity_v1_message_proto_msgTypes[6].OneofWrappers = []any{
+	file_temporal_api_activity_v1_message_proto_msgTypes[7].OneofWrappers = []any{
 		(*CallbackInfo_Trigger_ActivityClosed)(nil),
 	}
 	type x struct{}
@@ -1237,7 +1428,7 @@ func file_temporal_api_activity_v1_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_activity_v1_message_proto_rawDesc), len(file_temporal_api_activity_v1_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

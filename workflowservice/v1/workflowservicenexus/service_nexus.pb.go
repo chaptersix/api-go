@@ -10,7 +10,9 @@ import (
 var TemporalAPIWorkflowserviceV1WorkflowService = struct {
 	ServiceName                      string
 	SignalWithStartWorkflowExecution nexus.OperationReference[workflowservicev1.SignalWithStartWorkflowExecutionRequest, workflowservicev1.SignalWithStartWorkflowExecutionResponse]
+	StartActivityExecution           nexus.OperationReference[workflowservicev1.StartActivityExecutionRequest, workflowservicev1.StartActivityExecutionResponse]
 }{
 	ServiceName:                      "temporal.api.workflowservice.v1.WorkflowService",
 	SignalWithStartWorkflowExecution: nexus.NewOperationReference[workflowservicev1.SignalWithStartWorkflowExecutionRequest, workflowservicev1.SignalWithStartWorkflowExecutionResponse]("SignalWithStartWorkflowExecution"),
+	StartActivityExecution:           nexus.NewOperationReference[workflowservicev1.StartActivityExecutionRequest, workflowservicev1.StartActivityExecutionResponse]("StartActivityExecution"),
 }

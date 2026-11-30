@@ -301,6 +301,80 @@ func (this *ScheduleActionResult) Equal(that interface{}) bool {
 	return proto.Equal(this, that1)
 }
 
+// Marshal an object of type WorkflowScheduleActionResult to the protobuf v3 wire format
+func (val *WorkflowScheduleActionResult) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type WorkflowScheduleActionResult from the protobuf v3 wire format
+func (val *WorkflowScheduleActionResult) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *WorkflowScheduleActionResult) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two WorkflowScheduleActionResult values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *WorkflowScheduleActionResult) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *WorkflowScheduleActionResult
+	switch t := that.(type) {
+	case *WorkflowScheduleActionResult:
+		that1 = t
+	case WorkflowScheduleActionResult:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type ActivityScheduleActionResult to the protobuf v3 wire format
+func (val *ActivityScheduleActionResult) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type ActivityScheduleActionResult from the protobuf v3 wire format
+func (val *ActivityScheduleActionResult) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *ActivityScheduleActionResult) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two ActivityScheduleActionResult values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *ActivityScheduleActionResult) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *ActivityScheduleActionResult
+	switch t := that.(type) {
+	case *ActivityScheduleActionResult:
+		that1 = t
+	case ActivityScheduleActionResult:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
 // Marshal an object of type ScheduleState to the protobuf v3 wire format
 func (val *ScheduleState) Marshal() ([]byte, error) {
 	return proto.Marshal(val)
@@ -552,6 +626,80 @@ func (this *ScheduleListInfo) Equal(that interface{}) bool {
 	case *ScheduleListInfo:
 		that1 = t
 	case ScheduleListInfo:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type WorkflowScheduleActionInfo to the protobuf v3 wire format
+func (val *WorkflowScheduleActionInfo) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type WorkflowScheduleActionInfo from the protobuf v3 wire format
+func (val *WorkflowScheduleActionInfo) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *WorkflowScheduleActionInfo) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two WorkflowScheduleActionInfo values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *WorkflowScheduleActionInfo) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *WorkflowScheduleActionInfo
+	switch t := that.(type) {
+	case *WorkflowScheduleActionInfo:
+		that1 = t
+	case WorkflowScheduleActionInfo:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type ActivityScheduleActionInfo to the protobuf v3 wire format
+func (val *ActivityScheduleActionInfo) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type ActivityScheduleActionInfo from the protobuf v3 wire format
+func (val *ActivityScheduleActionInfo) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *ActivityScheduleActionInfo) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two ActivityScheduleActionInfo values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *ActivityScheduleActionInfo) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *ActivityScheduleActionInfo
+	switch t := that.(type) {
+	case *ActivityScheduleActionInfo:
+		that1 = t
+	case ActivityScheduleActionInfo:
 		that1 = &t
 	default:
 		return false
