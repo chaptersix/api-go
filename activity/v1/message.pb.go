@@ -952,7 +952,10 @@ type NewActivityExecutionInfo struct {
 	// Metadata for use by user interfaces to display the fixed as-of-start summary and details of the activity.
 	UserMetadata *v15.UserMetadata `protobuf:"bytes,12,opt,name=user_metadata,json=userMetadata,proto3" json:"user_metadata,omitempty"`
 	// Priority metadata.
-	Priority      *v11.Priority `protobuf:"bytes,13,opt,name=priority,proto3" json:"priority,omitempty"`
+	Priority *v11.Priority `protobuf:"bytes,13,opt,name=priority,proto3" json:"priority,omitempty"`
+	// Time to wait before making the first activity task available for dispatch. The activity execution exists
+	// during this delay. Not applied to retry attempts.
+	StartDelay    *durationpb.Duration `protobuf:"bytes,14,opt,name=start_delay,json=startDelay,proto3" json:"start_delay,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1074,6 +1077,13 @@ func (x *NewActivityExecutionInfo) GetUserMetadata() *v15.UserMetadata {
 func (x *NewActivityExecutionInfo) GetPriority() *v11.Priority {
 	if x != nil {
 		return x.Priority
+	}
+	return nil
+}
+
+func (x *NewActivityExecutionInfo) GetStartDelay() *durationpb.Duration {
+	if x != nil {
+		return x.StartDelay
 	}
 	return nil
 }
@@ -1276,7 +1286,7 @@ const file_temporal_api_activity_v1_message_proto_rawDesc = "" +
 	"\x0eActivityClosed\x1av\n" +
 	"\aTrigger\x12`\n" +
 	"\x0factivity_closed\x18\x01 \x01(\v25.temporal.api.activity.v1.CallbackInfo.ActivityClosedH\x00R\x0eactivityClosedB\t\n" +
-	"\avariant\"\xa4\a\n" +
+	"\avariant\"\xe0\a\n" +
 	"\x18NewActivityExecutionInfo\x12\x1f\n" +
 	"\vactivity_id\x18\x01 \x01(\tR\n" +
 	"activityId\x12I\n" +
@@ -1293,7 +1303,9 @@ const file_temporal_api_activity_v1_message_proto_rawDesc = "" +
 	" \x01(\v2(.temporal.api.common.v1.SearchAttributesR\x10searchAttributes\x126\n" +
 	"\x06header\x18\v \x01(\v2\x1e.temporal.api.common.v1.HeaderR\x06header\x12F\n" +
 	"\ruser_metadata\x18\f \x01(\v2!.temporal.api.sdk.v1.UserMetadataR\fuserMetadata\x12<\n" +
-	"\bpriority\x18\r \x01(\v2 .temporal.api.common.v1.PriorityR\bpriorityB\x93\x01\n" +
+	"\bpriority\x18\r \x01(\v2 .temporal.api.common.v1.PriorityR\bpriority\x12:\n" +
+	"\vstart_delay\x18\x0e \x01(\v2\x19.google.protobuf.DurationR\n" +
+	"startDelayB\x93\x01\n" +
 	"\x1bio.temporal.api.activity.v1B\fMessageProtoP\x01Z'go.temporal.io/api/activity/v1;activity\xaa\x02\x1aTemporalio.Api.Activity.V1\xea\x02\x1dTemporalio::Api::Activity::V1b\x06proto3"
 
 var (
@@ -1402,12 +1414,13 @@ var file_temporal_api_activity_v1_message_proto_depIdxs = []int32{
 	21, // 60: temporal.api.activity.v1.NewActivityExecutionInfo.header:type_name -> temporal.api.common.v1.Header
 	22, // 61: temporal.api.activity.v1.NewActivityExecutionInfo.user_metadata:type_name -> temporal.api.sdk.v1.UserMetadata
 	14, // 62: temporal.api.activity.v1.NewActivityExecutionInfo.priority:type_name -> temporal.api.common.v1.Priority
-	6,  // 63: temporal.api.activity.v1.CallbackInfo.Trigger.activity_closed:type_name -> temporal.api.activity.v1.CallbackInfo.ActivityClosed
-	64, // [64:64] is the sub-list for method output_type
-	64, // [64:64] is the sub-list for method input_type
-	64, // [64:64] is the sub-list for extension type_name
-	64, // [64:64] is the sub-list for extension extendee
-	0,  // [0:64] is the sub-list for field type_name
+	12, // 63: temporal.api.activity.v1.NewActivityExecutionInfo.start_delay:type_name -> google.protobuf.Duration
+	6,  // 64: temporal.api.activity.v1.CallbackInfo.Trigger.activity_closed:type_name -> temporal.api.activity.v1.CallbackInfo.ActivityClosed
+	65, // [65:65] is the sub-list for method output_type
+	65, // [65:65] is the sub-list for method input_type
+	65, // [65:65] is the sub-list for extension type_name
+	65, // [65:65] is the sub-list for extension extendee
+	0,  // [0:65] is the sub-list for field type_name
 }
 
 func init() { file_temporal_api_activity_v1_message_proto_init() }
