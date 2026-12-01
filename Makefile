@@ -64,6 +64,8 @@ system-nexus:
 	cp "$(NEXUS_SCHEMA_ROOT)/workflow-service.wit" "$(NEXUS_WIT_OUT)/workflowservice/v1/"
 	mkdir -p "$(NEXUS_WIT_OUT)/notificationservice/v1"
 	cp "$(NEXUS_SCHEMA_ROOT)/notification-service.wit" "$(NEXUS_WIT_OUT)/notificationservice/v1/"
+	mkdir -p "$(NEXUS_WIT_OUT)/activityservice/v1"
+	cp "$(NEXUS_SCHEMA_ROOT)/activity-service.wit" "$(NEXUS_WIT_OUT)/activityservice/v1/"
 	cp -R $(NEXUS_SCHEMA_ROOT)/deps $(NEXUS_WIT_OUT)/
 
 # Only install helpers when their source has changed
