@@ -648,6 +648,35 @@ func visitPayloads(
 
 			ctx.Context = prevCtx
 
+		case *activity.NewActivityExecutionInfo:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetHeader(),
+				o.GetInput(),
+				o.GetSearchAttributes(),
+				o.GetUserMetadata(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
 		case *batch.BatchOperationReset:
 
 			if o == nil {
@@ -3513,6 +3542,7 @@ func visitPayloads(
 				options,
 				o,
 				concState,
+				o.GetStartActivity(),
 				o.GetStartWorkflow(),
 			); err != nil {
 				return err
